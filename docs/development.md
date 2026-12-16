@@ -1,0 +1,82 @@
+# Developer guide
+
+## Package boundaries
+
+The SwiftPM manifest builds the decoder, CLI and XCTest suite without external dependencies. Only macOS hosts add the MicrolifeUSB product. The CLI conditionally imports it on macOS. The protocol implementation does not import IOKit or Foundation.
+
+For a local dependency at `../microlife`, add `.package(path: "../microlife")` to the consuming package dependencies. In the consuming target use `.product(name: "MicrolifeKit", package: "microlife")` and, for live macOS reads, `.product(name: "MicrolifeUSB", package: "microlife")`.
+
+The example assumes a local checkout named `microlife`. If you clone into `microlife-kit`, use `../microlife-kit` for the path and `microlife-kit` for the package identity. Swift import names remain unchanged.
+
+### Live history on macOS
+
+```swift
+import MicrolifeKit
+import MicrolifeUSB
+
+func loadHistory() throws -> [MicrolifeKit.Measurement] {
+    try MonitorReader.readHistory()
+}
+```
+
+Call from a dedicated background thread in GUI apps. This is a synchronous operation that drives the calling thread's run loop. Serialize access to the physical device. The reader matches the USB vendor, product and HID usage, refuses multiple matches, opens nonexclusively and waits up to 20 seconds per response, first for the version and then for history. It closes on exit. MonitorError distinguishes discovery, open, request, input and timeout failures. HistoryError identifies malformed frames. No partial array is returned.
+
+### Offline decoding
+
+```swift
+import MicrolifeKit
+
+func inspect(_ bytes: [UInt8]) throws -> [MicrolifeKit.Measurement] {
+    try HistoryDecoder.decode(bytes)
+}
+```
+
+The CLI equivalent is `microlife decode FILE.bpframe`. Supply one binary frame from ACK through checksum inclusive. The file is neither a vendor CSV nor an ASCII hex dump. The CLI reads at most 6,436 bytes to detect oversize input. It does not create captures. The [protocol notes](usb.md) describe byte offsets and the additive checksum.
+
+Measurements preserve the raw 32-byte record, two-digit year timestamp and unpacked values. Do not assume that equality means identity across syncs. The library checks encoding and calendar validity without applying clinical thresholds or time-zone conversions. A malformed record rejects the whole snapshot. Avoid logging rawRecord or dumping the array in diagnostics.
+
+### Measurement mode and screening
+
+Read `Measurement.mode` (.standard, .mam, .unknown) and `Measurement.afibStatus` (.notScreened, .noAlert, .detected, .unknown) independently. Keep the original record for unsupported markers. A status of .detected represents a device alert only. Do not infer a clinical result from a missing indicator.
+
+The default capability is .unknown. When replaying data with a separately verified version from the same unit, pass the result via `HistoryDecoder.decode(bytes, capability: capability)` or `HistoryReceiver(capability: capability)`. Do not infer capability from USB IDs. A malformed version response fails the live transfer. A structurally valid but unsupported version allows history to load with unknown AFIB status.
+
+## Adding Windows or Linux USB support
+
+Implement a separate adapter target for each operating system. Keep OS handles, permissions, deadlines and I/O errors in that target. Reuse the same receiver and portable tests.
+
+1. Verify the attached hardware and report descriptor against the [observed unit](usb.md). Require an unambiguous user-selected monitor. Do not send this request to a different product based solely on a shared bridge ID.
+2. Register input before writing `VersionReceiver.request`. Feed reports to a fresh `VersionReceiver` using `try version.append(report: report)` until it returns a capability. Initialize the history receiver with that capability, then write `HistoryReceiver.request` once. Both requests contain the report ID. Adapt to APIs that pass the ID separately or require zero padding.
+3. Feed ordered reports into one receiver. For a fixed-size padded API, validate the declared length against the actual buffer before removing padding. Restore the ID if the API returns it separately.
+4. Stop on the first complete result, failure, disconnect or timeout. Discard receiver state before reconnecting. Never publish partial input.
+
+```swift
+import MicrolifeKit
+
+func replay(_ reports: [[UInt8]], capability: RhythmCapability = .unknown) throws -> [MicrolifeKit.Measurement]? {
+    var receiver = HistoryReceiver(capability: capability)
+    for report in reports {
+        if let history = try receiver.append(report: report) {
+            return history
+        }
+    }
+    return nil
+}
+```
+
+A nil result means more input is needed. An empty array represents a complete, validated zero-record frame. See the synthetic fragmentation tests for examples. Windows and Linux live reads need actual hardware testing on those systems before being advertised as supported.
+
+## Validation
+
+Run from the repository root. Hardware is unnecessary for these checks. Python 3 is only needed for the optional CLI smoke test. Use the Swift formatter bundled with recent toolchains.
+
+```sh
+swift test
+swift build -c release
+python3 Scripts/check-cli.py .build/release/microlife
+swift format lint --strict -r Sources Tests Package.swift
+```
+
+On Windows, use the executable path reported by SwiftPM and include the .exe suffix. Unit tests cover version checksums, capability propagation, binary and printable screening markers, record decoding, reserved bits, duplicate preservation, malformed inputs, fragmentation, date boundaries and the 200-record capacity. The offline smoke test uses an independent literal record and asserts that failed requests produce no partial table.
+
+For live validation follow [the display comparison procedure](../README.md#verify-against-the-display). Compare repeated snapshots with no intervening measurements. Test one additional observation on the next normal use. Record only sanitized results and hardware revisions in the repository.
