@@ -1,0 +1,55 @@
+name: Microlife
+packages:
+  MicrolifeKit:
+    path: ../..
+options:
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  Microlife:
+    type: application
+    platform: macOS
+    dependencies:
+      - package: MicrolifeKit
+        product: MicrolifeKit
+      - package: MicrolifeKit
+        product: MicrolifeSync
+      - package: MicrolifeKit
+        product: MicrolifeUSB
+    sources: [Microlife]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.Microlife
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
+  ProfileTests:
+    type: bundle.unit-test
+    platform: macOS
+    dependencies:
+      - package: MicrolifeKit
+        product: MicrolifeKit
+      - package: MicrolifeKit
+        product: MicrolifeSync
+      - package: MicrolifeKit
+        product: MicrolifeUSB
+    sources: [Microlife/Persistence, Microlife/ImportReview.swift, Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.Microlife.ProfileTests
+schemes:
+  Microlife:
+    build:
+      targets:
+        Microlife: all
+        ProfileTests: [test]
+    test:
+      targets: [ProfileTests]

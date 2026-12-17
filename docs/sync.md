@@ -25,6 +25,8 @@ Before release, test rogue Bonjour peers, wrong pins, QR replay, expired enrollm
 
 ## Preserving repeated readings
 
+The [implemented local import algorithm](imports.md) handles monitor snapshots. Exclusion and Trash are stored locally. Phone transport and HealthKit behavior remain proposals.
+
 Prefer a verified stable device record ID scoped to a monitor and reset epoch. If absent, retain ordered snapshots and compare the previous suffix to the next prefix after normalizing order. Use original device time, values and stable flags as comparison fields. Preserve repeated occurrences. Assign persistent local IDs once, independent of memory slot and subsequent time-zone corrections. Preserve raw wall time and ask about incorrect clocks or ambiguous time zones before export.
 
 | Synthetic scenario | Expected behavior |
@@ -34,7 +36,7 @@ Prefer a verified stable device record ID scoped to a monitor and reset epoch. I
 | Records 1–200 become 4–203 | Add three if overlap is unambiguous |
 | Full window of identical values and times | A replay and full replacement can look identical. Surface uncertainty |
 | Clock reset, cleared memory or no reliable overlap | Review before merging or exporting |
-| User excludes a reading | Retain a local exclusion marker to prevent automatic reimport |
+| User excludes a reading | Keep the occurrence and omit it from statistics |
 | Crash after Health save | Retry with the original Health identifiers |
 
 No algorithm can recover overwritten measurements or always distinguish identical snapshots without additional device information.

@@ -3,10 +3,13 @@ import PackageDescription
 
 var products: [Product] = [
   .library(name: "MicrolifeKit", targets: ["MicrolifeKit"]),
+  .library(name: "MicrolifeSync", targets: ["MicrolifeSync"]),
   .executable(name: "microlife", targets: ["microlife"]),
 ]
 var targets: [Target] = [
   .target(name: "MicrolifeKit"),
+  .target(name: "MicrolifeSync"),
+  .testTarget(name: "MicrolifeSyncTests", dependencies: ["MicrolifeSync"]),
   .testTarget(name: "MicrolifeKitTests", dependencies: ["MicrolifeKit"]),
 ]
 var cliDependencies: [Target.Dependency] = ["MicrolifeKit"]

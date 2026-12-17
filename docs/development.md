@@ -8,6 +8,10 @@ For a local dependency at `../microlife`, add `.package(path: "../microlife")` t
 
 The example assumes a local checkout named `microlife`. If you clone into `microlife-kit`, use `../microlife-kit` for the path and `microlife-kit` for the package identity. Swift import names remain unchanged.
 
+### Comparing snapshots
+
+The independent MicrolifeSync product accepts arrays of raw records from the decoder. See [import reconciliation](imports.md) for the matching rules, review flow and SwiftData integration.
+
 ### Live history on macOS
 
 ```swift

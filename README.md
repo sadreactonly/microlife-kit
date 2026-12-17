@@ -8,6 +8,24 @@ Independent project, unaffiliated with Microlife. The working hardware target is
 - [Swift integration and testing](docs/development.md)
 - [Contributing and reporting device compatibility](CONTRIBUTING.md)
 
+## Native macOS app
+
+The app is distributed as source code. On macOS 15 or later with Xcode installed, clone the repository and open the included project.
+
+```sh
+git clone https://github.com/sadreactonly/microlife-kit.git
+cd microlife-kit
+open Apps/macOS/Microlife.xcodeproj
+```
+
+Select **Microlife** and **My Mac**, then press **Command-R**. No Apple developer account, signing certificate or XcodeGen installation is required. For updates, run `git pull --ff-only` from the repository and build again. See [Build and run](docs/macos.md#build-and-run) for the command-line workflow.
+
+The app supports local profiles and includes a [snapshot import engine](docs/imports.md). Connect the monitor and press Command-I to [review USB readings](docs/macos.md#phase-3--usb-detection-and-import-review), assign profiles and import only new entries. Use the [measurement archive](docs/macos.md#phase-4--measurement-management) to move readings between profiles, exclude them from statistics, undo edits or restore entries from Trash. The USB sheet also offers [manual clock sync](docs/clock.md) with readback verification. The CLI below remains available without the app.
+
+Browse [Overview, History, Trends and Rhythm](docs/macos.md#phase-5--overview-history-trends-and-rhythm) by profile and date. The app charts daily pressure and pulse and reports the monitor’s mode and AFIB indicators.
+
+Use **Shift-Command-E** to [export CSV](docs/macos.md#export-measurements) for explicitly selected profiles and dates. Settings (Command-comma) controls the initial view and date range. Exported files contain unencrypted health data.
+
 ## Read your monitor
 
 Use macOS 13 or later and Swift 5.9 or later. The project has no third-party dependencies. From the repository root, run these commands.
@@ -77,6 +95,7 @@ Add this directory as a local Swift package in Xcode, or use `.package(path: "..
 | Component | Status |
 | --- | --- |
 | MicrolifeKit | Swift standard library only. Decodes complete frames and assembles numbered reports. |
+| MicrolifeSync | Portable snapshot comparison, duplicate prevention and review decisions. |
 | MicrolifeUSB | Live macOS IOKit reader, tested on Apple silicon. |
 | microlife | Live macOS reader and offline binary frame decoder. |
 | Windows and Linux | Portable decoder and offline CLI designed for these targets. Builds unverified. Live USB adapters pending. |

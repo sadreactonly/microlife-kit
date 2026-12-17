@@ -15,8 +15,10 @@ final class VersionReceiverTests: XCTestCase {
       for byte in bytes.dropLast() {
         XCTAssertNil(try receiver.append(report: [1, byte]))
       }
+      XCTAssertFalse(receiver.supportsClockWrite)
       let expected: RhythmCapability = ["41", "42", "43", "44"].contains(code) ? .afib : .unknown
       XCTAssertEqual(try receiver.append(report: [1, try XCTUnwrap(bytes.last)]), expected)
+      XCTAssertEqual(receiver.supportsClockWrite, code == "43")
     }
   }
 

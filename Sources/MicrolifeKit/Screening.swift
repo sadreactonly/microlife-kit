@@ -4,12 +4,12 @@ public enum RhythmCapability: Sendable, Equatable {
 }
 
 /// Measurement procedure reported by the monitor.
-public enum MeasurementMode: Sendable, Equatable {
+public enum MeasurementMode: String, Sendable, Equatable {
   case standard, mam, unknown
 }
 
 /// Device indicator only. An alert is not a diagnosis.
-public enum AFIBStatus: Sendable, Equatable {
+public enum AFIBStatus: String, Sendable, Equatable {
   /// Standard measurement on this model.
   case notScreened
   /// MAM measurement without an alert marker.
@@ -45,6 +45,9 @@ public struct VersionReceiver {
   public static let request: [UInt8] = [4, 0x12, 0x16, 0x18, 0x3e]
   private var frame: [UInt8] = []
 
+  /// True only after a complete checksummed response with the tested revision code.
+  public private(set) var supportsClockWrite = false
+
   public init() {}
 
   /// Returns nil while incomplete. Unrecognized version codes yield unknown capability.
@@ -53,6 +56,7 @@ public struct VersionReceiver {
     guard frame.first == 6 else { throw HistoryError.invalidAcknowledgment }
     guard frame.count == 13 else { return nil }
     try HistoryDecoder.validateChecksum(frame)
+    supportsClockWrite = frame[7...8].elementsEqual("43".utf8)
     return frame[7] == 0x34 && (0x31...0x34).contains(frame[8]) ? .afib : .unknown
   }
 }

@@ -1,0 +1,574 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		024872303810E64E4AF58C50 /* MicrolifeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 155C01ADC9A19F7AD0889CE2 /* MicrolifeKit */; };
+		03437A8D34BC86F041A63FF9 /* ProfileStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C424A4C9121C479D4AA8251C /* ProfileStoreTests.swift */; };
+		05B05D9006C1FDE853E6F61C /* ManagementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D4F880768CC7249D5AF88D /* ManagementTests.swift */; };
+		0DDEF38DF8D7E5D6675B77D0 /* MeasurementManagement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B07AC4DCD0C6C6DA052BFA /* MeasurementManagement.swift */; };
+		11E5E7D7DC471857A9DEAD94 /* ReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F358A87C7E4DD1FFBB8DED76 /* ReviewTests.swift */; };
+		27C99F05A5442A00328A24B2 /* MonitorImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD92FD512D6988B6F5EB32E /* MonitorImportView.swift */; };
+		41F767DCBFC7BCE1314286B6 /* ImportReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9884E367BB338253425472D3 /* ImportReview.swift */; };
+		4F4D4E73B578D0503C7B693B /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE542AE7B0FA876C99E1B01 /* ProfileStore.swift */; };
+		523ACF782CE177170E5F2D6D /* ArchiveFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 266C3D54FF0E7F117C6C371A /* ArchiveFilter.swift */; };
+		5D531FEC5FBF32B2514936D5 /* CSVExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB2314DB3EF99DF073E669 /* CSVExport.swift */; };
+		60F4B97B6F2BAF910BE25C43 /* MeasurementArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DB68C853456FE766FAE443 /* MeasurementArchive.swift */; };
+		693A7388D6FA8F188BE484FF /* ReadingStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07CC05C44776C564668C66F /* ReadingStatistics.swift */; };
+		6D318873C72267657A1F21C4 /* ArchiveDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53580BAB43A19B0ED1ACA79 /* ArchiveDashboard.swift */; };
+		72F86E1D09CCBC5BB030D1CC /* HistoryImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45556908E1D07AB60C5A9FD2 /* HistoryImport.swift */; };
+		737FFC859C8C288D60F64BF7 /* MicrolifeUSB in Frameworks */ = {isa = PBXBuildFile; productRef = FCF65AA86D4A7197DD4639E4 /* MicrolifeUSB */; };
+		7FE21FEA4A03C241A85E8DF5 /* ImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B1985C9ACDAC1418B2B55E /* ImportTests.swift */; };
+		8049000F4715B9E2862E391A /* CSVExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D940718E93BBB3516BA528 /* CSVExportView.swift */; };
+		8B14A12BE98BDE921A962983 /* TrendCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649E42987278ED12FDFE3035 /* TrendCharts.swift */; };
+		8F85225F8F169D9F642E74AE /* ImportReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9884E367BB338253425472D3 /* ImportReview.swift */; };
+		92EDEED4CBF73548A6A1462A /* ReadingStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07CC05C44776C564668C66F /* ReadingStatistics.swift */; };
+		92F2BD0D5D26A527941F1935 /* MicrolifeKit in Frameworks */ = {isa = PBXBuildFile; productRef = B99E3F6559096377687400D4 /* MicrolifeKit */; };
+		95B06340700464BFDC8B31BA /* MicrolifeUSB in Frameworks */ = {isa = PBXBuildFile; productRef = 5747CD3F7F1C342228C0F177 /* MicrolifeUSB */; };
+		96ADAEFA45E0B5152DC5AB8C /* StatisticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85CFD2EC2DD6B50B477E460 /* StatisticsTests.swift */; };
+		992E3B8A73439B69855EB9EE /* MeasurementManagement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B07AC4DCD0C6C6DA052BFA /* MeasurementManagement.swift */; };
+		9A7C9B2D3922DA4B48F0C535 /* ArchiveFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C855E24498D118DB9BCC687C /* ArchiveFilterTests.swift */; };
+		A54B883696E9B832B937BB8F /* HistoryImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45556908E1D07AB60C5A9FD2 /* HistoryImport.swift */; };
+		BBF85B096A8FC9AB3AEABC74 /* ArchiveFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 266C3D54FF0E7F117C6C371A /* ArchiveFilter.swift */; };
+		C2B941DC821B493C9E792575 /* MicrolifeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F0E3090CD78B67ABEDC87F /* MicrolifeApp.swift */; };
+		C7039B3FBBF8538714EA2949 /* MicrolifeSync in Frameworks */ = {isa = PBXBuildFile; productRef = CB065E3E41C3A5E04CFDBFAE /* MicrolifeSync */; };
+		D4A7996F0A32FDC06A081D44 /* ArchiveSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3EC8DEB705B6F3BB7E4ECFD /* ArchiveSettings.swift */; };
+		DA9BBE40E173653071109BF3 /* ReadingTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA4EF4D6303E433B52D8AEA /* ReadingTable.swift */; };
+		DDBEC7302A58938C9C57232B /* ProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BD5AFCF404BCB222F45DB8 /* ProfileEditor.swift */; };
+		E163C580CE70C61884CF6037 /* CSVExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56B085029F4B181E265D88 /* CSVExportTests.swift */; };
+		E30562567CA805637D28428F /* HardwareImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302117116911449ECA8F62B7 /* HardwareImportTests.swift */; };
+		E5FDA6C68D794B25B9EF23BB /* MicrolifeSync in Frameworks */ = {isa = PBXBuildFile; productRef = 74C075717B461BC6BF11B07B /* MicrolifeSync */; };
+		EF7FE88132AD743DDF95184C /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE990A338029B5B0793CF438 /* ProfilesView.swift */; };
+		F58DC046C00177BC2643D43E /* CSVExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FB2314DB3EF99DF073E669 /* CSVExport.swift */; };
+		FBF9C2A384313509EE884C10 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE542AE7B0FA876C99E1B01 /* ProfileStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A46D85EE825088A13E7C645 /* ProfileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProfileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11762E38CD4728E7C9DFFA59 /* Microlife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Microlife.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		25BD5AFCF404BCB222F45DB8 /* ProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditor.swift; sourceTree = "<group>"; };
+		266C3D54FF0E7F117C6C371A /* ArchiveFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveFilter.swift; sourceTree = "<group>"; };
+		29D4F880768CC7249D5AF88D /* ManagementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagementTests.swift; sourceTree = "<group>"; };
+		302117116911449ECA8F62B7 /* HardwareImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareImportTests.swift; sourceTree = "<group>"; };
+		45556908E1D07AB60C5A9FD2 /* HistoryImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryImport.swift; sourceTree = "<group>"; };
+		45B1985C9ACDAC1418B2B55E /* ImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportTests.swift; sourceTree = "<group>"; };
+		55D940718E93BBB3516BA528 /* CSVExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExportView.swift; sourceTree = "<group>"; };
+		59BF3E12716039CDA196E22D /* microlife */ = {isa = PBXFileReference; lastKnownFileType = folder; name = microlife; path = ../..; sourceTree = SOURCE_ROOT; };
+		5CE542AE7B0FA876C99E1B01 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		649E42987278ED12FDFE3035 /* TrendCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendCharts.swift; sourceTree = "<group>"; };
+		67DB68C853456FE766FAE443 /* MeasurementArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementArchive.swift; sourceTree = "<group>"; };
+		9884E367BB338253425472D3 /* ImportReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportReview.swift; sourceTree = "<group>"; };
+		A3EC8DEB705B6F3BB7E4ECFD /* ArchiveSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSettings.swift; sourceTree = "<group>"; };
+		BCD92FD512D6988B6F5EB32E /* MonitorImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorImportView.swift; sourceTree = "<group>"; };
+		C424A4C9121C479D4AA8251C /* ProfileStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStoreTests.swift; sourceTree = "<group>"; };
+		C855E24498D118DB9BCC687C /* ArchiveFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveFilterTests.swift; sourceTree = "<group>"; };
+		D9F0E3090CD78B67ABEDC87F /* MicrolifeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrolifeApp.swift; sourceTree = "<group>"; };
+		E53580BAB43A19B0ED1ACA79 /* ArchiveDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveDashboard.swift; sourceTree = "<group>"; };
+		E6FB2314DB3EF99DF073E669 /* CSVExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExport.swift; sourceTree = "<group>"; };
+		EE990A338029B5B0793CF438 /* ProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
+		F07CC05C44776C564668C66F /* ReadingStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingStatistics.swift; sourceTree = "<group>"; };
+		F358A87C7E4DD1FFBB8DED76 /* ReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTests.swift; sourceTree = "<group>"; };
+		F5B07AC4DCD0C6C6DA052BFA /* MeasurementManagement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementManagement.swift; sourceTree = "<group>"; };
+		F85CFD2EC2DD6B50B477E460 /* StatisticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsTests.swift; sourceTree = "<group>"; };
+		FB56B085029F4B181E265D88 /* CSVExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExportTests.swift; sourceTree = "<group>"; };
+		FFA4EF4D6303E433B52D8AEA /* ReadingTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingTable.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		25B2811BB78B51692B5B72D0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92F2BD0D5D26A527941F1935 /* MicrolifeKit in Frameworks */,
+				E5FDA6C68D794B25B9EF23BB /* MicrolifeSync in Frameworks */,
+				95B06340700464BFDC8B31BA /* MicrolifeUSB in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF6533765CA2EB65D3EA8A1A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				024872303810E64E4AF58C50 /* MicrolifeKit in Frameworks */,
+				C7039B3FBBF8538714EA2949 /* MicrolifeSync in Frameworks */,
+				737FFC859C8C288D60F64BF7 /* MicrolifeUSB in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		029C87B43C6CBE1AE9A50E84 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				59BF3E12716039CDA196E22D /* microlife */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		23EF682FFCD06D4EB90DA887 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				266C3D54FF0E7F117C6C371A /* ArchiveFilter.swift */,
+				E6FB2314DB3EF99DF073E669 /* CSVExport.swift */,
+				45556908E1D07AB60C5A9FD2 /* HistoryImport.swift */,
+				F5B07AC4DCD0C6C6DA052BFA /* MeasurementManagement.swift */,
+				5CE542AE7B0FA876C99E1B01 /* ProfileStore.swift */,
+				F07CC05C44776C564668C66F /* ReadingStatistics.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		47D93B639D819507ED35FF41 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				C855E24498D118DB9BCC687C /* ArchiveFilterTests.swift */,
+				FB56B085029F4B181E265D88 /* CSVExportTests.swift */,
+				302117116911449ECA8F62B7 /* HardwareImportTests.swift */,
+				45B1985C9ACDAC1418B2B55E /* ImportTests.swift */,
+				29D4F880768CC7249D5AF88D /* ManagementTests.swift */,
+				C424A4C9121C479D4AA8251C /* ProfileStoreTests.swift */,
+				F358A87C7E4DD1FFBB8DED76 /* ReviewTests.swift */,
+				F85CFD2EC2DD6B50B477E460 /* StatisticsTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		578C713A1AEC3714BD7BD2EE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				11762E38CD4728E7C9DFFA59 /* Microlife.app */,
+				0A46D85EE825088A13E7C645 /* ProfileTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9E350204F3C3BFC8F3A76605 /* Microlife */ = {
+			isa = PBXGroup;
+			children = (
+				E53580BAB43A19B0ED1ACA79 /* ArchiveDashboard.swift */,
+				A3EC8DEB705B6F3BB7E4ECFD /* ArchiveSettings.swift */,
+				55D940718E93BBB3516BA528 /* CSVExportView.swift */,
+				9884E367BB338253425472D3 /* ImportReview.swift */,
+				67DB68C853456FE766FAE443 /* MeasurementArchive.swift */,
+				D9F0E3090CD78B67ABEDC87F /* MicrolifeApp.swift */,
+				BCD92FD512D6988B6F5EB32E /* MonitorImportView.swift */,
+				25BD5AFCF404BCB222F45DB8 /* ProfileEditor.swift */,
+				EE990A338029B5B0793CF438 /* ProfilesView.swift */,
+				FFA4EF4D6303E433B52D8AEA /* ReadingTable.swift */,
+				649E42987278ED12FDFE3035 /* TrendCharts.swift */,
+				23EF682FFCD06D4EB90DA887 /* Persistence */,
+			);
+			path = Microlife;
+			sourceTree = "<group>";
+		};
+		F7789F9157E65B803CC5DFFE = {
+			isa = PBXGroup;
+			children = (
+				9E350204F3C3BFC8F3A76605 /* Microlife */,
+				029C87B43C6CBE1AE9A50E84 /* Packages */,
+				47D93B639D819507ED35FF41 /* Tests */,
+				578C713A1AEC3714BD7BD2EE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5361F6EA0423C75BD3578838 /* ProfileTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19B7B162A6953760B1D43DA9 /* Build configuration list for PBXNativeTarget "ProfileTests" */;
+			buildPhases = (
+				B7069B285217FD1F147F4669 /* Sources */,
+				25B2811BB78B51692B5B72D0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ProfileTests;
+			packageProductDependencies = (
+				B99E3F6559096377687400D4 /* MicrolifeKit */,
+				74C075717B461BC6BF11B07B /* MicrolifeSync */,
+				5747CD3F7F1C342228C0F177 /* MicrolifeUSB */,
+			);
+			productName = ProfileTests;
+			productReference = 0A46D85EE825088A13E7C645 /* ProfileTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FCC7725E84AD256937B04480 /* Microlife */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32317AD8CEB641FE056BB7D6 /* Build configuration list for PBXNativeTarget "Microlife" */;
+			buildPhases = (
+				ECD990173BD1CC5C2491414A /* Sources */,
+				AF6533765CA2EB65D3EA8A1A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Microlife;
+			packageProductDependencies = (
+				155C01ADC9A19F7AD0889CE2 /* MicrolifeKit */,
+				CB065E3E41C3A5E04CFDBFAE /* MicrolifeSync */,
+				FCF65AA86D4A7197DD4639E4 /* MicrolifeUSB */,
+			);
+			productName = Microlife;
+			productReference = 11762E38CD4728E7C9DFFA59 /* Microlife.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0B62FD1E176F05C945EF02DD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5361F6EA0423C75BD3578838 = {
+						ProvisioningStyle = Manual;
+					};
+					FCC7725E84AD256937B04480 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 86B400696F9A2B74750F30F8 /* Build configuration list for PBXProject "Microlife" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F7789F9157E65B803CC5DFFE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F2B65357953711D6474EE0DD /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 578C713A1AEC3714BD7BD2EE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FCC7725E84AD256937B04480 /* Microlife */,
+				5361F6EA0423C75BD3578838 /* ProfileTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B7069B285217FD1F147F4669 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				523ACF782CE177170E5F2D6D /* ArchiveFilter.swift in Sources */,
+				9A7C9B2D3922DA4B48F0C535 /* ArchiveFilterTests.swift in Sources */,
+				F58DC046C00177BC2643D43E /* CSVExport.swift in Sources */,
+				E163C580CE70C61884CF6037 /* CSVExportTests.swift in Sources */,
+				E30562567CA805637D28428F /* HardwareImportTests.swift in Sources */,
+				A54B883696E9B832B937BB8F /* HistoryImport.swift in Sources */,
+				41F767DCBFC7BCE1314286B6 /* ImportReview.swift in Sources */,
+				7FE21FEA4A03C241A85E8DF5 /* ImportTests.swift in Sources */,
+				05B05D9006C1FDE853E6F61C /* ManagementTests.swift in Sources */,
+				992E3B8A73439B69855EB9EE /* MeasurementManagement.swift in Sources */,
+				4F4D4E73B578D0503C7B693B /* ProfileStore.swift in Sources */,
+				03437A8D34BC86F041A63FF9 /* ProfileStoreTests.swift in Sources */,
+				693A7388D6FA8F188BE484FF /* ReadingStatistics.swift in Sources */,
+				11E5E7D7DC471857A9DEAD94 /* ReviewTests.swift in Sources */,
+				96ADAEFA45E0B5152DC5AB8C /* StatisticsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ECD990173BD1CC5C2491414A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D318873C72267657A1F21C4 /* ArchiveDashboard.swift in Sources */,
+				BBF85B096A8FC9AB3AEABC74 /* ArchiveFilter.swift in Sources */,
+				D4A7996F0A32FDC06A081D44 /* ArchiveSettings.swift in Sources */,
+				5D531FEC5FBF32B2514936D5 /* CSVExport.swift in Sources */,
+				8049000F4715B9E2862E391A /* CSVExportView.swift in Sources */,
+				72F86E1D09CCBC5BB030D1CC /* HistoryImport.swift in Sources */,
+				8F85225F8F169D9F642E74AE /* ImportReview.swift in Sources */,
+				60F4B97B6F2BAF910BE25C43 /* MeasurementArchive.swift in Sources */,
+				0DDEF38DF8D7E5D6675B77D0 /* MeasurementManagement.swift in Sources */,
+				C2B941DC821B493C9E792575 /* MicrolifeApp.swift in Sources */,
+				27C99F05A5442A00328A24B2 /* MonitorImportView.swift in Sources */,
+				DDBEC7302A58938C9C57232B /* ProfileEditor.swift in Sources */,
+				FBF9C2A384313509EE884C10 /* ProfileStore.swift in Sources */,
+				EF7FE88132AD743DDF95184C /* ProfilesView.swift in Sources */,
+				92EDEED4CBF73548A6A1462A /* ReadingStatistics.swift in Sources */,
+				DA9BBE40E173653071109BF3 /* ReadingTable.swift in Sources */,
+				8B14A12BE98BDE921A962983 /* TrendCharts.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2A8E5D9052D93310085F4A0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.sadreactonly.Microlife;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		6E260B4606D905206140BC24 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9E37523A46334C34AD7D93E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.sadreactonly.Microlife;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D43B30BEB70111C699AF4320 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.sadreactonly.Microlife.ProfileTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DB9CD9CF537AD9255B3299D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FBB859740FB522AB1511AFCB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.sadreactonly.Microlife.ProfileTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19B7B162A6953760B1D43DA9 /* Build configuration list for PBXNativeTarget "ProfileTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D43B30BEB70111C699AF4320 /* Debug */,
+				FBB859740FB522AB1511AFCB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		32317AD8CEB641FE056BB7D6 /* Build configuration list for PBXNativeTarget "Microlife" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E37523A46334C34AD7D93E0 /* Debug */,
+				2A8E5D9052D93310085F4A0F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86B400696F9A2B74750F30F8 /* Build configuration list for PBXProject "Microlife" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E260B4606D905206140BC24 /* Debug */,
+				DB9CD9CF537AD9255B3299D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F2B65357953711D6474EE0DD /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		155C01ADC9A19F7AD0889CE2 /* MicrolifeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeKit;
+		};
+		5747CD3F7F1C342228C0F177 /* MicrolifeUSB */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeUSB;
+		};
+		74C075717B461BC6BF11B07B /* MicrolifeSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeSync;
+		};
+		B99E3F6559096377687400D4 /* MicrolifeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeKit;
+		};
+		CB065E3E41C3A5E04CFDBFAE /* MicrolifeSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeSync;
+		};
+		FCF65AA86D4A7197DD4639E4 /* MicrolifeUSB */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MicrolifeUSB;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0B62FD1E176F05C945EF02DD /* Project object */;
+}
