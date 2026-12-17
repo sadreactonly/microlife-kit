@@ -1,6 +1,6 @@
 # Private transfer and Apple Health
 
-Design proposal, 2026-12-16. No pairing or export code has been tested.
+**Proposal only, 2026-12-16.** Phone pairing and HealthKit export are unimplemented. The [local CSV exporter](../guides/macos.md#export-measurements) is available now.
 
 ## Choose one importer per monitor
 
@@ -12,7 +12,7 @@ On this Mac, a Swift probe of `HKHealthStore.isHealthDataAvailable()` returned f
 
 ## Mac to phone without a server
 
-For an initial manual release, AirDrop a selected export to the receiving app. Confirm recipient and profile, preview counts and remove temporary files. An ordinary CSV remains readable wherever saved. Prefer direct in-app transfer for repeated sync.
+One possible manual workflow would use AirDrop to send a selected export to the receiving app. Confirm recipient and profile, preview counts and remove temporary files. An ordinary CSV remains readable wherever saved. Prefer direct in-app transfer for repeated sync.
 
 For recurring sync, use Network.framework over a shared local network. The Mac listens while sync is enabled. The phone initiates when opened. Both devices must be reachable at the same time. No promise of continuous iOS background execution. Queue locally when offline. Follow [local network privacy requirements](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) for usage descriptions and Bonjour service declarations. Advertise an opaque service ID without names, readings or monitor serials. Discovery provides no authentication.
 
@@ -25,7 +25,7 @@ Before release, test rogue Bonjour peers, wrong pins, QR replay, expired enrollm
 
 ## Preserving repeated readings
 
-The [implemented local import algorithm](imports.md) handles monitor snapshots. Exclusion and Trash are stored locally. Phone transport and HealthKit behavior remain proposals.
+The [implemented local import algorithm](../development/imports.md) handles monitor snapshots. Exclusion and Trash are stored locally. Phone transport and HealthKit behavior remain proposals.
 
 Prefer a verified stable device record ID scoped to a monitor and reset epoch. If absent, retain ordered snapshots and compare the previous suffix to the next prefix after normalizing order. Use original device time, values and stable flags as comparison fields. Preserve repeated occurrences. Assign persistent local IDs once, independent of memory slot and subsequent time-zone corrections. Preserve raw wall time and ask about incorrect clocks or ambiguous time zones before export.
 
@@ -46,3 +46,5 @@ No algorithm can recover overwritten measurements or always distinguish identica
 Request only necessary permissions. Write a [blood pressure correlation](https://developer.apple.com/documentation/healthkit/hkcorrelation) containing systolic and diastolic quantities in mmHg at the measurement time. Offer pulse separately as heart rate in beats per minute. Preserve verified AFIB and MAM flags locally. Never infer AF burden or diagnosis from an indicator.
 
 Use [HealthKit sync identifiers and versions](https://developer.apple.com/documentation/healthkit/hkmetadatakeysyncidentifier) with distinct stable identifiers per record and sample role. Verify correlation and child behavior on device, including partial permissions and retries. Do not routinely rewrite historical exports after deletion. These identifiers cannot guarantee deduplication against manual entries or another app. Preview the historical range before first export.
+
+[Documentation index](../README.md)

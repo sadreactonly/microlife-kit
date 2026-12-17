@@ -1,6 +1,6 @@
 # Import reconciliation and duplicate prevention
 
-Phase 2 adds a portable decision engine and a local SwiftData archive. It handles successive downloads from a single physical monitor at a time. The engine accepts snapshots from the [macOS USB review](macos.md#phase-3--usb-detection-and-import-review). It does not synchronize across computers. The CLI continues to display a snapshot without persisting it.
+MicrolifeSync compares snapshots. The macOS app stores readings and import sessions in SwiftData. This design handles successive downloads from a single physical monitor at a time. The engine accepts snapshots from the [macOS USB review](../guides/macos.md#usb-detection-and-import-review). It does not synchronize across computers. The CLI continues to display a snapshot without persisting it.
 
 ## Inputs and identity
 
@@ -18,7 +18,7 @@ Reserved bits, unknown metadata, interpreted AFIB capability and profile ownersh
 
 ## Algorithm
 
-[HistoryReconciler](../Sources/MicrolifeSync/HistoryReconciler.swift) returns a plan without writing anything. The input contract assumes the validated records supplied by MicrolifeKit. The reconciler independently bounds snapshot counts to 200 and checks record width and key encoding.
+[HistoryReconciler](../../Sources/MicrolifeSync/HistoryReconciler.swift) returns a plan without writing anything. The input contract assumes the validated records supplied by MicrolifeKit. The reconciler independently bounds snapshot counts to 200 and checks record width and key encoding.
 
 | Incoming history | Decision |
 | --- | --- |
@@ -36,7 +36,7 @@ The full-buffer search uses at most 200 candidate lengths. A unique overlap is e
 
 ## App integration
 
-[HistoryImport.swift](../Apps/macOS/Microlife/Persistence/HistoryImport.swift) extends the app's main-actor ProfileStore. Use one store as the writer. This is a single-process design. The following is the normal automatic path inside a throwing main-actor function.
+[HistoryImport.swift](../../Apps/macOS/Microlife/Persistence/HistoryImport.swift) extends the app's main-actor ProfileStore. Use one store as the writer. This is a single-process design. The following is the normal automatic path inside a throwing main-actor function.
 
 ```swift
 let preview = try store.preview(measurements, deviceID: deviceID)
@@ -49,22 +49,24 @@ case .review:
 }
 ```
 
-The profile argument applies only to new occurrences. The optional `assignments` dictionary overrides it per absolute, zero-based incoming position. An explicit nil value means Unassigned. Use `updateValue(nil, forKey: index)` to store that override. Out-of-range or already saved indices and unknown profiles are rejected. Pass nil for Unassigned. Existing rows keep their owner and UUID, even if the active profile has changed. See [measurement management](macos.md#phase-4--measurement-management) for later changes.
+The profile argument applies only to new occurrences. The optional `assignments` dictionary overrides it per absolute, zero-based incoming position. An explicit nil value means Unassigned. Use `updateValue(nil, forKey: index)` to store that override. Out-of-range or already saved indices and unknown profiles are rejected. Pass nil for Unassigned. Existing rows keep their owner and UUID, even if the active profile has changed. See [measurement management](../guides/macos.md#measurement-management) for later changes.
 
 `ProfileStore.apply` validates the selection and destination before saving a batch. Undo records only owner, exclusion and Trash date for changed UUIDs. Existing rows default to included with no Trash date. Keep all occurrences in snapshot matching, including trashed ones. Filter by `includedInStatistics` only when calculating statistics. A fresh baseline or different saved monitor can still produce separate occurrences.
 
 A review can be cancelled without writing anything. For an explicit decision call `store.commit(preview, profileID: selectedProfileID, reviewedOverlap: count)`. The count is how many incoming entries to reuse from the end of the last snapshot. The store checks the whole proposed match. Zero explicitly treats the entire buffer as fresh and can duplicate previously imported entries. Never default to zero. After a confirmed empty snapshot the old archive is retained and the next nonempty snapshot starts fresh. Do not offer an overlap override on an automatic plan.
 
-A commit verifies the previous session UUID and profile selection before staging changes. A stale preview must be recreated. Each successful commit, including a zero-new-reading replay, appends one session with a per-device sequence, import date, review flag, number imported and ordered snapshot of reading UUIDs. Stored readings retain their first session, position, device, optional profile, local wall time, decoded values, mode, rhythm status and original bytes. Use the session's ordered IDs to reconstruct a snapshot. Fetch order is unspecified.
+A commit verifies the previous session UUID and profile selection before staging changes. A stale preview must be recreated. Closing a repeat preview with **Done** does not call commit. Each successful explicit commit, including a zero-new-reading replay, appends one session with a per-device sequence, import date, review flag, number imported and ordered snapshot of reading UUIDs. Stored readings retain their first session, position, device, optional profile, local wall time, decoded values, mode, rhythm status and original bytes. Use the session's ordered IDs to reconstruct a snapshot. Fetch order is unspecified.
 
 Session and rows share one SwiftData save. Cancellation before that save or a thrown save error rolls back staged changes. If a caller loses the result after a successful save, preview the complete history again. A failed preview or unconfirmed review creates no session. An unavailable archived row fails the next preview instead of silently resetting the baseline.
 
 ## Validation
 
-Run the [Swift package tests](development.md#validation) and [Xcode tests](macos.md#build-and-run). The default suites use synthetic data. The separate hardware test is skipped unless explicitly enabled.
+Run the [Swift package tests](swift.md#validation) and [Xcode tests](swift.md#run-the-macos-tests). The default suites use synthetic data. Hardware tests are skipped unless explicitly enabled.
 
-- [Reconciler tests](../Tests/MicrolifeSyncTests/HistoryReconcilerTests.swift) cover order, repeated occurrences, rollover, ambiguity, clocks, malformed input and proposed overlaps.
-- [Archive tests](../Apps/macOS/Tests/ImportTests.swift) exercise the on-disk schema upgrade, cancellation, stale decisions, separate monitors, profile ownership, repeated imports, empty history confirmation and rollover across store reopen.
+- [Reconciler tests](../../Tests/MicrolifeSyncTests/HistoryReconcilerTests.swift) cover order, repeated occurrences, rollover, ambiguity, clocks, malformed input and proposed overlaps.
+- [Archive tests](../../Apps/macOS/Tests/ImportTests.swift) exercise the on-disk schema upgrade, cancellation, stale decisions, separate monitors, profile ownership, repeated imports, empty history confirmation and rollover across store reopen.
 - The 21-entry simulation imports 21 readings, replays under a second profile with zero additions, then appends one identical occurrence. Only the new occurrence belongs to the second profile.
 
-No actual monitor records belong in fixtures or issue reports. See [live app validation](validation.md#macos-usb-import) for the hardware procedure. Physical rollover remains unverified.
+No actual monitor records belong in fixtures or issue reports. See [live app validation](testing.md#macos-usb-import) for the hardware procedure. Physical rollover remains unverified.
+
+[Documentation index](../README.md)

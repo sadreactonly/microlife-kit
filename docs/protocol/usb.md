@@ -33,9 +33,11 @@ Record offsets below are zero-based, relative to each record. The [related reade
 
 Three reads returned the same frame length. The final probe checked the checksum, count, exact frame size, timestamp round trips and basic field consistency for every record. This does not establish byte-for-byte identity across reads or clinical accuracy. Compare individual results against the display before HealthKit export. Display confirmation of flags, record order, stable IDs, empty memory and a full 200-record transfer remain unverified. Keep raw headers and measurements private. No vendor binaries or measurement fixtures are included here.
 
+See [device management](../research/device-management.md) for the separate user ID and slot queries, memory limits and clear-operation risks.
+
 ## MAM and AFIB on the 3G protocol
 
-Static inspection of Windows BPA+ 1.0.1.2 identified two separate inputs. This describes that version's import logic. The macOS app and its UI were not tested.
+Static inspection of Windows BPA+ 1.0.1.2 identified two separate inputs. This describes that version's import logic. The vendor’s macOS BPA+ app was not tested.
 
 1. The read-only version report is `04 12 16 18 3E`. On the observed unit the reply was 13 bytes including ACK and checksum. Validate both before interpreting bytes 7 and 8 (zero-based, counting ACK). The observed ASCII code was `43`. In MicrolifeHid, `DeviceInfo3gParser.ParseDeviceArrVer` maps ASCII codes `41` through `44` to the AFIB capability. Other devices may use the same history format for a different type of irregularity.
 2. BPA+ passes that capability to `Data3gParser.ParseData`. Byte 10 of each 32-byte record, immediately after the timestamp, is a **single byte**. Do not convert it from ASCII before checking for an alert. The parser distinguishes binary values from their printable counterparts.
@@ -53,13 +55,13 @@ MicrolifeKit reads the version before history on the same USB connection. It pre
 
 ## Evidence
 
-Microlife lists the [A200 AFIB for BPA+](https://www.microlife.com/technologies/bp-analyzer/bpa-faq) on macOS 12–14. This Mac runs 27.2.1, outside that list. The [manual](https://www.microlife.com/media/4073/download/IB%20BP%20A200%20AFIB%20UA-V3%203820.pdf?v=2) describes a Mini-B five-pin data cable and PC control. The [200-entry rolling memory](https://www.microlife.com/media/5656/download/IB%20BP%20A200%20AFIB_3G%20RU-V3%201524.pdf?v=1) limits how long import can be deferred. Confirm the exact revision against the label. The [Mac BPA+ manual](https://www.microlife.com/media/5640/download/BPA%2B%20V1.0.5%20User%20Manual_English_Official.pdf?v=1) documents CSV export, a potential comparison source and fallback if the vendor app works. Exported columns can vary by model.
+Microlife lists the [A200 AFIB for BPA+](https://www.microlife.com/technologies/bp-analyzer/bpa-faq) on macOS 12–14. The test Mac ran macOS 27.2.1, outside that list. The [manual](https://www.microlife.com/media/4073/download/IB%20BP%20A200%20AFIB%20UA-V3%203820.pdf?v=2) describes a Mini-B five-pin data cable and PC control. The [200-entry rolling memory](https://www.microlife.com/media/5656/download/IB%20BP%20A200%20AFIB_3G%20RU-V3%201524.pdf?v=1) limits how long import can be deferred. Confirm the exact revision against the label. The [Mac BPA+ manual](https://www.microlife.com/media/5640/download/BPA%2B%20V1.0.5%20User%20Manual_English_Official.pdf?v=1) documents CSV export, a potential comparison source and fallback if the vendor app works. Exported columns can vary by model.
 
 [Linux bpddl](https://www.rvq.fr/linux/bpddl.php) reports a Cypress HID-to-serial bridge, USB ID 04b4:5500 and eight-byte packets on a BP A200. This is a lead for the AFIB model. A bridge ID can identify unrelated equipment. Never send commands or claim arbitrary devices based on this ID alone. The [Python HID reader](https://github.com/joergmlpts/blood-pressure-monitor) tested another USB model, BP3GX1-5X. Treat bpddl (GPL) and the Python project (MIT) as references. Check exact license terms before reusing any code.
 
 ## Platform decisions
 
-**macOS.** The [Mac reader](../Sources/MicrolifeUSB/MonitorReader.swift) uses IOHIDManager and the built-in HID driver. See [validation results](validation.md) for the tested configuration. Sandboxed app access remains unverified.
+**macOS.** The [Mac reader](../../Sources/MicrolifeUSB/MonitorReader.swift) uses IOHIDManager and the built-in HID driver. See [validation results](../development/testing.md) for the tested configuration. Sandboxed app access remains unverified.
 
 **iPhone USB-C.** [Apple DTS](https://developer.apple.com/forums/thread/749896) describes the lack of generic USB access for third-party iOS apps. The installed Xcode 27.3 SDK contains CoreHID on macOS only among the two SDKs checked (Mac and iPhone). [USBDriverKit](https://developer.apple.com/documentation/usbdriverkit) excludes iPhone. [External Accessory](https://developer.apple.com/documentation/externalaccessory/) requires manufacturer participation through MFi, for which we found no evidence on this model. [Accessory Transport Extension](https://developer.apple.com/documentation/accessorytransportextension/accessorytransportsession/transport) offers Bluetooth, network and internet transports for accessory notifications. Changing cables or adding a passive hub does not expose custom USB reports. Revisit if the device exposes a standard iOS-accessible interface such as a mounted volume with readable files, or Microlife provides an iOS protocol. A separate powered USB host forwarding data over Wi-Fi could remove the Mac dependency at the cost of new hardware and firmware.
 
@@ -75,4 +77,6 @@ The [entitlement request](https://developer.apple.com/documentation/driverkit/re
 4. Validate framing, lengths, record counts, status fields and any checksums. Reject truncated transfers. Compare dates, order, systolic, diastolic, pulse and any flags against the display and vendor export. Determine whether MAM contains an aggregate or individual samples. Record unknown fields without inferring meaning.
 5. Read twice. After the next measurement, reconnect and expect one additional record if the monitor was below capacity. Verify previous records remain on the monitor. Simulate rollover, clearing and corrupt packets with fixtures only.
 
-See [the developer guide](development.md) for the implemented package structure and adapter contract.
+See [the developer guide](../development/swift.md) for the implemented package structure and adapter contract.
+
+[Documentation index](../README.md)
