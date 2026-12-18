@@ -1,8 +1,10 @@
+import MicrolifePairing
 import MicrolifeUSB
 import SwiftData
 import SwiftUI
 
 struct ProfilesView: View {
+  @EnvironmentObject private var phoneService: PairingController
   let store: ProfileStore
   @Query(sort: [
     SortDescriptor(\StoredReading.timestamp, order: .reverse),
@@ -12,6 +14,7 @@ struct ProfilesView: View {
   @State private var discovery = MonitorDiscovery()
   @State private var connection = MonitorConnection.disconnected
   @State private var exporting = false
+  @State private var syncing = false
   @State private var importing = false
   @State private var editing: Profile?
   @State private var showingEditor = false
@@ -101,6 +104,15 @@ struct ProfilesView: View {
       }
       ToolbarItem {
         Button {
+          syncing = true
+        } label: {
+          Label(
+            "iPhone Sync",
+            systemImage: phoneService.serving ? "iphone.radiowaves.left.and.right" : "iphone")
+        }.labelStyle(.titleAndIcon).help(phoneService.status)
+      }
+      ToolbarItem {
+        Button {
           exporting = true
         } label: {
           Label("Export CSV…", systemImage: "square.and.arrow.up")
@@ -120,15 +132,20 @@ struct ProfilesView: View {
     .sheet(isPresented: $exporting) {
       CSVExportView(rows: readings, profiles: store.profiles)
     }
+    .sheet(isPresented: $syncing) {
+      MacPairingView(store: store)
+    }
     .focusedSceneValue(
       \.exportCSV,
-      showingEditor || deleting != nil || importing || exporting ? nil : { exporting = true }
+      showingEditor || deleting != nil || importing || exporting || syncing
+        ? nil : { exporting = true }
     )
     .sheet(isPresented: $importing) {
       MonitorImportView(store: store, connection: connection)
     }
     .focusedSceneValue(
-      \.newProfile, showingEditor || deleting != nil || importing || exporting ? nil : { edit(nil) }
+      \.newProfile,
+      showingEditor || deleting != nil || importing || exporting || syncing ? nil : { edit(nil) }
     )
     .sheet(
       isPresented: $showingEditor,

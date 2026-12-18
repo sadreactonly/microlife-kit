@@ -1,6 +1,8 @@
 # Private transfer and Apple Health
 
-**Proposal only, 2026-12-16.** Phone pairing and HealthKit export are unimplemented. The [local CSV exporter](../guides/macos.md#export-measurements) is available now.
+These research notes describe the original options and proposals. Follow the linked guides for current behavior and setup.
+
+The [pairing protocol](../protocol/pairing.md) verifies an encrypted connection. The [transfer format and receiver](../development/phone-transfer.md) support [reviewed sync](../guides/phone-sync.md). The [Apple Health guide](../guides/ios.md#apple-health) describes the iPhone implementation.
 
 ## Choose one importer per monitor
 
@@ -16,16 +18,15 @@ One possible manual workflow would use AirDrop to send a selected export to the 
 
 For recurring sync, use Network.framework over a shared local network. The Mac listens while sync is enabled. The phone initiates when opened. Both devices must be reachable at the same time. No promise of continuous iOS background execution. Queue locally when offline. Follow [local network privacy requirements](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) for usage descriptions and Bonjour service declarations. Advertise an opaque service ID without names, readings or monitor serials. Discovery provides no authentication.
 
-1. **Identity.** Generate a distinct local TLS identity per installation. Store private keys in the non-synchronizing Keychain with device-only protection. Use [Apple's local TLS guidance](https://developer.apple.com/documentation/network/creating-an-identity-for-local-network-tls) and standard TLS 1.3. Never accept arbitrary self-signed peers.
-2. **Pair.** On explicit request the Mac displays a QR code containing its certificate fingerprint, a random session ID and a single-use 256-bit secret expiring in two minutes. The phone scans it, connects and verifies the exact SHA-256 certificate pin before sending the secret and phone identity inside TLS. Bind the pending request to that identity. Show the phone key fingerprint on both devices for comparison and require Mac approval. Atomically consume the secret, rate-limit failures and never log pairing material. Exchange no readings during enrollment.
-3. **Reconnect.** Require mutual TLS with both enrolled certificate pins and proof of private key ownership before any record exchange. Reject unknown, changed, revoked or expired identities. Require fresh pairing after key loss. Allow either side to forget a peer and terminate active sessions. Revocation cannot erase already delivered copies.
-4. **Deliver.** Authorize one profile per pairing for the first version. Default to explicit selection if the monitor is shared. Send bounded, versioned batches with stable record IDs. Validate the schema and write transactionally before acknowledging. Retry lost acknowledgments with identical IDs. Track Health export separately so a denied permission never loses the imported reading.
+Use the [implemented QR proof and mutual TLS checks](../protocol/pairing.md#enrollment) for enrollment and reconnect. Never include a measurement in a pairing message.
+
+**Reviewed delivery.** Authorize one profile per pairing for the first version. Default to explicit selection if the monitor is shared. Send bounded, versioned batches with stable record IDs. Validate the schema and write transactionally before acknowledging. Retry lost acknowledgments with identical IDs. Track Health export separately so a denied permission never loses the imported reading.
 
 Before release, test rogue Bonjour peers, wrong pins, QR replay, expired enrollment, swapped phone keys, revocation during transfer, malformed data and interrupted commits. TLS protects data in transit. Protect local files separately and avoid health data in diagnostics.
 
 ## Preserving repeated readings
 
-The [implemented local import algorithm](../development/imports.md) handles monitor snapshots. Exclusion and Trash are stored locally. Phone transport and HealthKit behavior remain proposals.
+The [implemented local import algorithm](../development/imports.md) handles monitor snapshots. Exclusion and Trash are stored locally. Phone transfer is implemented. HealthKit export is opt-in.
 
 Prefer a verified stable device record ID scoped to a monitor and reset epoch. If absent, retain ordered snapshots and compare the previous suffix to the next prefix after normalizing order. Use original device time, values and stable flags as comparison fields. Preserve repeated occurrences. Assign persistent local IDs once, independent of memory slot and subsequent time-zone corrections. Preserve raw wall time and ask about incorrect clocks or ambiguous time zones before export.
 

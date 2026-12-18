@@ -37,6 +37,16 @@ final class StoredReading {
   private(set) var afibStatus: String
   private(set) var rawRecord: Data
 
+  /// Project a saved occurrence without exposing the raw USB record.
+  func archiveReading() throws -> ArchiveReading {
+    try ArchiveReading(
+      id: id, profileID: profileID, timestamp: timestamp,
+      systolic: systolic, diastolic: diastolic, pulse: pulse,
+      mode: MeasurementMode(rawValue: mode) ?? .unknown,
+      afibStatus: AFIBStatus(rawValue: afibStatus) ?? .unknown,
+      isExcluded: isExcluded, isTrashed: trashedAt != nil)
+  }
+
   init(_ reading: MicrolifeKit.Measurement, session: ImportSession, position: Int, profileID: UUID?)
   {
     id = UUID()
@@ -265,5 +275,20 @@ extension ProfileStore {
       context.rollback()
       throw error
     }
+  }
+}
+
+extension ProfileStore {
+  /// Fetch the complete profile, including Trash. UI filters must never imply deletion.
+  func transferSnapshot(sourceID: UUID, profileID: UUID) throws -> TransferSnapshot {
+    guard profiles.contains(where: { $0.id == profileID }) else { throw TransferError.invalidOwner }
+    let rows = try context.fetch(
+      FetchDescriptor<StoredReading>(
+        predicate: #Predicate { $0.profileID == profileID }))
+    return try TransferSnapshot(
+      sourceID: sourceID, profileID: profileID,
+      records: rows.map {
+        TransferRecord(monitorID: $0.deviceID, reading: try $0.archiveReading())
+      })
   }
 }

@@ -24,6 +24,15 @@ targets:
         product: MicrolifeSync
       - package: MicrolifeKit
         product: MicrolifeUSB
+      - package: MicrolifeKit
+        product: MicrolifePairing
+    info:
+      path: PairingInfo.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSBonjourServices: ["_mlkit-pair._tcp"]
+        NSLocalNetworkUsageDescription: "Pair with your other device and securely sync the reviewed measurements over this network."
     sources: [Microlife]
     settings:
       base:
@@ -41,7 +50,9 @@ targets:
         product: MicrolifeSync
       - package: MicrolifeKit
         product: MicrolifeUSB
-    sources: [Microlife/Persistence, Microlife/ImportReview.swift, Tests]
+      - package: MicrolifeKit
+        product: MicrolifePairing
+    sources: [Microlife/Persistence, Microlife/ImportReview.swift, Microlife/PairingQR.swift, Tests, ../iOS/Microlife/Persistence/PhoneStore.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.Microlife.ProfileTests

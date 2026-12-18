@@ -4,3 +4,34 @@
 *.bpframe
 xcuserdata/
 DerivedData/
+
+# Local build products and distribution archives
+build/
+*.app/
+*.dSYM/
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.dmg
+*.pkg
+
+# Local signing material and configuration
+*.p12
+*.pfx
+*.cer
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.keychain-db
+.env
+.env.*
+Local.xcconfig
+
+# Measurement exports, local stores and diagnostic captures
+*.csv
+*.store*
+*.sqlite*
+*.pcap
+*.pcapng
+*.log

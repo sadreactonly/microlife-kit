@@ -1,5 +1,6 @@
 import Foundation
 import MicrolifeKit
+import MicrolifeSync
 import XCTest
 
 final class ManagementTests: XCTestCase {
@@ -23,6 +24,42 @@ final class ManagementTests: XCTestCase {
     let checksum = body.reduce(UInt8(0), &+)
     let frame = [UInt8(6)] + body + Array(String(format: "%02X", checksum).utf8)
     return try HistoryDecoder.decode(frame, capability: .afib)
+  }
+
+  @MainActor
+  func testProfileDeltaWithTrashExclusionAndReturn() throws {
+    let store = try ProfileStore(inMemory: true)
+    try store.create(name: "Alpha", color: "blue")
+    let owner = try XCTUnwrap(store.selected?.id)
+    try store.create(name: "Beta", color: "teal")
+    let other = try XCTUnwrap(store.selected?.id)
+    let source = UUID()
+    let ids = try store.commit(store.preview(readings(), deviceID: UUID()), profileID: owner)
+      .snapshotIDs
+    let phone = try PhoneStore(inMemory: true)
+    func snapshot() throws -> TransferSnapshot {
+      try store.transferSnapshot(sourceID: source, profileID: owner)
+    }
+    let initial = try snapshot()
+    let first = try XCTUnwrap(initial.changes(since: nil, revision: 1))
+    try phone.apply(first.encoded(), sourceID: source, profileID: owner)
+    XCTAssertEqual(try phone.load().count, 21)
+    try store.apply(.move(other), to: [ids[0]], undoManager: nil)
+    try store.apply(.trash, to: [ids[1]], undoManager: nil)
+    try store.apply(.exclude(true), to: [ids[2]], undoManager: nil)
+    let changed = try snapshot()
+    let delta = try XCTUnwrap(changed.changes(since: initial, revision: 2))
+    XCTAssertEqual(delta.removals, [ids[0]])
+    XCTAssertEqual(delta.upserts.count, 2)
+    XCTAssertFalse(String(decoding: try delta.encoded(), as: UTF8.self).contains(other.uuidString))
+    try phone.apply(delta.encoded(), sourceID: source, profileID: owner)
+    XCTAssertEqual(try phone.load().count, 19)
+    XCTAssertEqual(try phone.load().filter(\.includedInStatistics).count, 18)
+    try store.apply(.move(owner), to: [ids[0]], undoManager: nil)
+    try store.apply(.restore, to: [ids[1]], undoManager: nil)
+    let restored = try XCTUnwrap(snapshot().changes(since: changed, revision: 3))
+    try phone.apply(restored.encoded(), sourceID: source, profileID: owner)
+    XCTAssertEqual(Set(try phone.load().map(\.id)), Set(ids))
   }
 
   @MainActor

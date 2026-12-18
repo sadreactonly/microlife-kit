@@ -1,5 +1,6 @@
 import Foundation
 import MicrolifeKit
+import MicrolifeSync
 import MicrolifeUSB
 import XCTest
 
@@ -46,6 +47,26 @@ final class HardwareImportTests: XCTestCase {
           && saved.pulse == source.pulse && saved.mode == source.mode.rawValue
           && saved.afibStatus == source.afibStatus.rawValue && saved.profileID == owner)
     }
+    // Exercise the phone receiver without creating a file or logging any payload.
+    let source = UUID()
+    let phone = try PhoneStore(inMemory: true)
+    let snapshot = try store.transferSnapshot(sourceID: source, profileID: owner)
+    let batch = try XCTUnwrap(snapshot.changes(since: nil, revision: 1))
+    let payload = try batch.encoded()
+    XCTAssertTrue(try TransferBatch.decode(payload) == batch)
+    XCTAssertTrue(try phone.apply(payload, sourceID: source, profileID: owner))
+    XCTAssertFalse(try phone.apply(payload, sourceID: source, profileID: owner))
+    let expectedRows = try rows.map { try $0.archiveReading() }.sorted {
+      $0.id.uuidString < $1.id.uuidString
+    }
+    XCTAssertTrue(try phone.load().sorted { $0.id.uuidString < $1.id.uuidString } == expectedRows)
+    XCTAssertTrue(batch.upserts.allSatisfy { $0.monitorID == monitor.id })
+    XCTAssertTrue(try snapshot.changes(since: snapshot, revision: 2) == nil)
+    let transport = try EncryptedDelivery(store: store, owner: owner)
+    defer { transport.close() }
+    try await transport.pair()
+    try await transport.sync(expected: rows, changes: true)
+    try await transport.sync(expected: rows, changes: false)
     try verifyStatistics(rows, against: first.preview.readings)
     // Never write hardware CSV data to disk or include it in assertion output.
     let csv = CSVExport(
@@ -86,6 +107,12 @@ final class HardwareImportTests: XCTestCase {
     }
 
     try apply(.move(other), to: ids)
+    try await transport.sync(expected: [], changes: true)
+    let moved = try store.transferSnapshot(sourceID: source, profileID: owner)
+    let removal = try XCTUnwrap(moved.changes(since: snapshot, revision: 2))
+    XCTAssertTrue(removal.upserts.isEmpty && Set(removal.removals) == ids)
+    XCTAssertTrue(try phone.apply(removal.encoded(), sourceID: source, profileID: owner))
+    XCTAssertTrue(try phone.load().isEmpty)
     XCTAssertTrue(try current().allSatisfy { $0.profileID == other })
     XCTAssertTrue(
       ReadingStatistics(rows: try current().filter { $0.profileID == owner }).history.isEmpty)

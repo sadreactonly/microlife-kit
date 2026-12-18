@@ -2,12 +2,13 @@
 
 ## Package boundaries
 
-The [SwiftPM manifest](../../Package.swift) has no external dependencies. The native app uses a separate [Xcode project](../../Apps/macOS/Microlife.xcodeproj).
+The [SwiftPM manifest](../../Package.swift) has no external dependencies. The [Mac project](../../Apps/macOS/Microlife.xcodeproj) and [iPhone project](../../Apps/iOS/MicrolifePhone.xcodeproj) share [ArchiveReading](../../Sources/MicrolifeKit/ArchiveReading.swift). The Mac projects stored rows into this validated value without changing its database. The iPhone links MicrolifeKit, MicrolifeSync and MicrolifePairing and keeps a separate SwiftData schema. See the [iPhone guide](../guides/ios.md) for simulator tests.
 
 | Product | Responsibility | Availability |
 | --- | --- | --- |
 | [MicrolifeKit](../../Sources/MicrolifeKit) | Assemble HID reports, validate frames, decode measurements and handle clock data. Clock calculations use Foundation. | USB-independent Swift package |
-| [MicrolifeSync](../../Sources/MicrolifeSync) | Compare ordered snapshots and flag ambiguous matches. | USB-independent Swift package |
+| [MicrolifeSync](../../Sources/MicrolifeSync) | Compare ordered snapshots, flag ambiguous matches and encode [phone changes](phone-transfer.md). | USB-independent Swift package |
+| [MicrolifePairing](../../Sources/MicrolifePairing) | Local identities, QR enrollment, mutual TLS and reviewed delivery. | macOS and iOS builds on a Mac |
 | [MicrolifeUSB](../../Sources/MicrolifeUSB) | Discover monitors, read history and clock, and perform explicit clock sync using IOKit. | macOS only |
 | [microlife](../../Sources/microlife) | Print a live snapshot or decode an offline frame. | Live reads require macOS. Windows and Linux builds are unverified. |
 
@@ -81,13 +82,13 @@ A nil result means more input is needed. An empty array represents a complete, v
 
 ## Validation
 
-Run from the repository root. Hardware is unnecessary for these checks. Python 3 is only needed for the optional CLI smoke test. Use the Swift formatter bundled with recent toolchains.
+Run from the repository root. Hardware is unnecessary for these checks. On macOS the [pairing tests](../protocol/pairing.md#verification) create temporary Keychain identities and use loopback sockets. Python 3 is only needed for the optional CLI smoke test. Use the Swift formatter bundled with recent toolchains.
 
 ```sh
 swift test
 swift build -c release
 python3 Scripts/check-cli.py .build/release/microlife
-swift format lint --strict -r Sources Tests Apps/macOS/Microlife Apps/macOS/Tests Package.swift
+swift format lint --strict -r Sources Tests Apps/macOS/Microlife Apps/macOS/Tests Apps/iOS/Microlife Apps/iOS/Tests Apps/iOS/UITests Package.swift
 ```
 
 On Windows, use the executable path reported by SwiftPM and include the .exe suffix. Unit tests cover version checksums, capability propagation, binary and printable screening markers, record decoding, reserved bits, duplicate preservation, malformed inputs, fragmentation, date boundaries and the 200-record capacity. The offline smoke test uses an independent literal record and asserts that failed requests produce no partial table.

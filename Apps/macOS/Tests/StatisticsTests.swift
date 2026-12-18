@@ -29,6 +29,12 @@ final class StatisticsTests: XCTestCase {
     try store.apply(.exclude(true), to: [ids[1]], undoManager: nil)
     try store.apply(.trash, to: [ids[4]], undoManager: nil)
     let rows = try store.readings(deviceID: device)
+    let snapshots = try rows.map { try $0.archiveReading() }
+    XCTAssertEqual(Set(snapshots.map(\.id)), Set(ids))
+    XCTAssertEqual(snapshots.filter(\.includedInStatistics).count, 3)
+    XCTAssertTrue(snapshots.contains { $0.id == ids[1] && $0.isExcluded })
+    XCTAssertTrue(
+      snapshots.contains { $0.id == ids[4] && $0.isTrashed && $0.afibStatus == .detected })
     let stats = ReadingStatistics(rows: rows)
     XCTAssertEqual(
       stats.history.map(\.timestamp), ["2403011000", "2403010900", "2402291200", "2402290800"])

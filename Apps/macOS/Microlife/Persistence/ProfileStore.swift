@@ -57,7 +57,7 @@ final class ProfileStore {
   init(url: URL? = nil, inMemory: Bool = false) throws {
     let schema = Schema([
       Profile.self, ProfileSelection.self, StoredReading.self, ImportSession.self,
-      SavedMonitor.self,
+      SavedMonitor.self, PhoneDeliveryJournal.self,
     ])
     let configuration: ModelConfiguration
     if inMemory {

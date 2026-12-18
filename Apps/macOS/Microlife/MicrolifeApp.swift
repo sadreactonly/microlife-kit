@@ -1,11 +1,15 @@
+import MicrolifePairing
 import SwiftData
 import SwiftUI
 
 @main
 struct MicrolifeApp: App {
+  @StateObject private var connection = PairingController()
+  @State private var store: ProfileStore?
+
   var body: some Scene {
     Window("Microlife", id: "main") {
-      StoreView()
+      StoreView(store: $store).environmentObject(connection)
         .frame(minWidth: 680, minHeight: 460)
     }
     .defaultSize(width: 1050, height: 640)
@@ -18,7 +22,7 @@ struct MicrolifeApp: App {
       }
       SidebarCommands()
     }
-    Settings { ArchiveSettings() }
+    Settings { ArchiveSettings(store: store).environmentObject(connection) }
   }
 }
 
@@ -62,7 +66,8 @@ private struct NewProfileCommand: View {
 }
 
 private struct StoreView: View {
-  @State private var store: ProfileStore?
+  @Binding var store: ProfileStore?
+  @EnvironmentObject private var connection: PairingController
   @State private var failed = false
 
   var body: some View {
@@ -102,6 +107,11 @@ private struct StoreView: View {
       #else
         store = try ProfileStore()
       #endif
+      if let store {
+        connection.onPaired = { [weak connection] in connection?.startSharing(store: store) }
+        connection.refresh()
+        connection.startSharing(store: store)
+      }
     } catch {
       failed = true
     }

@@ -87,8 +87,8 @@ public enum HistoryDecoder {
   }
 
   // Validate device-local calendar fields without applying the host's time zone or DST.
-  private static func validTimestamp(_ bytes: ArraySlice<UInt8>) -> Bool {
-    guard bytes.allSatisfy({ (48...57).contains($0) }) else { return false }
+  static func validTimestamp(_ bytes: ArraySlice<UInt8>) -> Bool {
+    guard bytes.count == 10, bytes.allSatisfy({ (48...57).contains($0) }) else { return false }
     func pair(_ i: Int) -> Int { Int(bytes[i] - 48) * 10 + Int(bytes[i + 1] - 48) }
     let month = pair(2)
     let days = [31, pair(0) % 4 == 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]

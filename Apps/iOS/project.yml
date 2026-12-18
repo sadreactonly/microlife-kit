@@ -1,0 +1,86 @@
+name: MicrolifePhone
+packages:
+  MicrolifeKit:
+    path: ../..
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  MicrolifePhone:
+    type: application
+    platform: iOS
+    dependencies:
+      - package: MicrolifeKit
+        product: MicrolifeKit
+      - package: MicrolifeKit
+        product: MicrolifeSync
+      - package: MicrolifeKit
+        product: MicrolifePairing
+    info:
+      path: PairingInfo.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSBonjourServices: ["_mlkit-pair._tcp"]
+        NSLocalNetworkUsageDescription: "Pair with your other device and securely sync the reviewed measurements over this network."
+        NSHealthShareUsageDescription: "Show Watch heart rate, steps, walking and running distance, and workouts. Check existing pressure and pulse before saving to prevent duplicates."
+        NSHealthUpdateUsageDescription: "Save your selected blood pressure readings and optional heart rate to Apple Health."
+        NSCameraUsageDescription: "Scan the pairing code shown on your Mac."
+    sources: [Microlife]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.MicrolifePhone
+        CODE_SIGN_ENTITLEMENTS: MicrolifePhone.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: Microlife
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  PhoneTests:
+    type: bundle.unit-test
+    platform: iOS
+    dependencies:
+      - package: MicrolifeKit
+        product: MicrolifeKit
+      - package: MicrolifeKit
+        product: MicrolifeSync
+    sources: [Microlife/Persistence, Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.MicrolifePhoneTests
+  PairingTests:
+    type: bundle.unit-test
+    platform: iOS
+    dependencies:
+      - target: MicrolifePhone
+    sources: [../../Tests/MicrolifePairingTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.MicrolifePairingTests
+  PhoneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: MicrolifePhone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.github.sadreactonly.MicrolifePhoneUITests
+        TEST_TARGET_NAME: MicrolifePhone
+schemes:
+  MicrolifePhone:
+    build:
+      targets:
+        MicrolifePhone: all
+        PhoneTests: [test]
+        PairingTests: [test]
+        PhoneUITests: [test]
+    test:
+      targets: [PhoneTests, PairingTests, PhoneUITests]

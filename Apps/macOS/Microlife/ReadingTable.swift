@@ -70,9 +70,7 @@ struct ReadingTable: View {
 }
 
 func monitorTime(_ stamp: String) -> String {
-  let parts = stride(from: 0, to: 10, by: 2).map { String(stamp.dropFirst($0).prefix(2)) }
-  return "20" + parts.prefix(3).joined(separator: "-") + "  "
-    + parts.suffix(2).joined(separator: ":")
+  ArchiveReading.monitorTime(stamp)
 }
 
 func modeLabel(_ raw: String) -> String {

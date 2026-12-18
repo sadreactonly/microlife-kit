@@ -24,9 +24,31 @@ Start with [package tests](swift.md#validation) and [macOS tests](swift.md#run-t
 4. After the next ordinary measurement, repeat the read. Below capacity, expect one extra entry. At capacity, check whether the oldest entry was replaced. Keep any comparison data local.
 5. Report the platform, hardware revision and checks that passed or failed using the [contribution guide](../../CONTRIBUTING.md#report-a-device-or-a-problem).
 
+## iPhone foundation
+
+Follow the [iPhone test instructions](../guides/ios.md#verification). The iPhone app targets iOS 17. Simulator testing on iOS 27.2 with Xcode 27.3 covers synthetic data only. The minimum OS, physical iPhone file protection while locked and HealthKit require separate checks.
+
+## Encrypted connections
+
+On 17 December 2026, the [pairing suite](../protocol/pairing.md#verification) passed on macOS and in an iOS 27.2 simulator. Tests used TLS loopback, including two separate identities, manual approval state, reconnect, changed pins, replay, malformed or expired invitations, cancellation and revocation. The Mac generated and decoded a synthetic QR. The simulator opened pairing from Settings and checked sample mode isolation. The Mac also passed a local Bonjour enrollment and no-change exchange. This test temporarily advertises an opaque service on your local network and uses no personal readings.
+
+```sh
+MICROLIFE_BONJOUR=1 swift test --filter PairingTests.testLocalBonjourSync
+```
+
+The persistent service tests exercise connection checks, missing profile permission, repeated sync and revocation on one listener. A disk test verifies sharing survives reopening and is scoped to the paired identities.
+
+The [Mac delivery tests](../../Apps/macOS/Tests/PhoneDeliveryTests.swift) use the production sender, authenticated TLS connections and phone receiver. They cover failures before and after the receiving store saves, recovery after reopening, stale reviews, reassignment, replay, exclusion, Trash and restoration. The [frame tests](../../Tests/MicrolifePairingTests/SyncFrameTests.swift) check limits, truncation and invalid receipts. The iOS suite also checks isolation across peer identities and explicit removal of a synced copy.
+
+For a [physical-device run](../guides/phone-sync.md), compare the complete reviewed profile with the phone after initial delivery and after relaunch. Repeat the check with no changes. Verify the Mac shows a confirmed timestamp and the phone count stays constant. Reassignment and destructive recovery checks should use a disposable profile and a separate test phone. Do not upload archives, screenshots or QR codes.
+
+The first physical iPhone test timed out during discovery. A revised build uses explicit Bonjour browsing. The tester subsequently confirmed successful Mac-to-iPhone sync. This manual check did not establish record-by-record parity or exercise recovery on the phone.
+
 ## macOS USB import
 
 The app was tested with the identified Prolific unit using an isolated SwiftData store. The live integration test detected a single candidate, checked that the preview wrote no readings, assigned every row to a test profile and compared every archived raw record, timestamp, pressure, pulse, mode, indicator and owner with the decoded input. The management check moves the full selection to another profile, unassigns it, excludes it and moves it to Trash. A second download must match every reading, show all rows in Trash and add zero. The test restores the batch, undoes and redoes all five actions and checks the original UUIDs. A separate run through the SwiftUI sheet confirmed the first import and the repeated preview with retained owners. These checks compare software outputs. Independent display verification and physical disconnect, multiple-device and rollover scenarios remain separate checks.
+
+On 2026-12-17 the opt-in test verified 21 live readings through [transfer v1](phone-transfer.md). The Mac test target compiles the iPhone storage source and uses an in-memory receiver. It compared all decoded occurrences and monitor IDs, replayed the initial bytes, checked an unchanged snapshot, then verified 21 removals after reassignment in the temporary archive. The Phase 4 extension also sent all 21 through mutually authenticated TLS over loopback, compared every visible field and UUID, repeated with no changes and verified removal after reassignment. It did not connect to a physical iPhone or write the monitor clock. The independent simulator suite uses synthetic data.
 
 ### Automated tests
 

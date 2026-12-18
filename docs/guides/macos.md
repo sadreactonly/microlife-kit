@@ -117,7 +117,7 @@ Use Tab and Shift-Tab to move between controls with macOS Keyboard Navigation en
 
 ## Storage and privacy
 
-The archive stays on this Mac. Profiles separate views within one macOS account and do not restrict access. Keep backups private. [Phone pairing and Apple Health](../research/phone-sync.md) remain proposals.
+The Mac holds the authoritative archive. You can [sync one reviewed profile to an iPhone](phone-sync.md). Profiles separate views within one macOS account and do not restrict access. Keep backups private. [Phone pairing](pairing.md) verifies an encrypted connection without transferring measurements. [Apple Health](../research/phone-sync.md) remains planned.
 
 The app has no command to erase monitor memory, write a user ID or switch device slots. See the [device management investigation](../research/device-management.md) for the evidence and deferred work.
 

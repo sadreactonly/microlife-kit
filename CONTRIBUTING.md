@@ -2,6 +2,10 @@
 
 Start with the [developer guide](docs/development/swift.md) and [USB protocol notes](docs/protocol/usb.md). The decoder and CLI tests run without a monitor. Contributions are covered by the [MIT License](LICENSE).
 
+## Prepare a source-only contribution
+
+Keep shared Xcode projects and schemes buildable from a clean checkout. Review the staged diff for local signing teams, provisioning settings, personal paths and device identifiers. Use synthetic fixtures. Exclude app bundles, installers, build logs, archives and signing material.
+
 ## Report a device or a problem
 
 Include only the model and revision printed on the label, USB vendor and product IDs, operating system, Swift version, command name and a sanitized description of the result. Mention whether the monitor displayed three bars, whether the checksum passed and whether the fields agreed with the display. Describe differences by field name.
